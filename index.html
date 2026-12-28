@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101a1b">
+  <title>Północny Szlak — Droga przez żywioł</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="world" aria-label="Widok z drogi"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">PS<span>↗</span></div><div><div class="brand-name">PÓŁNOCNY SZLAK</div><div class="brand-sub">TRANSPORT • DZIKA PÓŁNOC</div></div></div>
+      <div class="weather"><span class="weather-icon">❄</span><div><b>−8°</b><small>ŚNIEŻYCA USTAJE</small></div><i></i><div><b>16:42</b><small>WT. 14 STYCZNIA</small></div></div>
+      <button id="pauseBtn" class="icon-btn" aria-label="Pauza">Ⅱ</button>
+    </header>
+    <section class="mission-card glass">
+      <div class="eyebrow"><span class="live-dot"></span> AKTYWNE ZLECENIE <span class="job-code">#0471</span></div>
+      <h1>Ładunek dla<br><em>Leśnej Przystani</em></h1>
+      <div class="cargo-row"><span class="cargo-icon">▤</span><div><b>Elementy mostu</b><small>ŁADUNEK • 4,8 T</small></div><span class="fragile">OSTROŻNIE</span></div>
+      <div class="route-line"><span class="route-dot"></span><div><small>CEL PODRÓŻY</small><b>Leśna Przystań</b></div><div class="route-distance"><b id="distance">8.4</b><small>KM</small></div></div>
+      <div class="mission-progress"><div id="progressFill"></div></div>
+      <div class="route-foot"><span>START · BAZA PÓŁNOCNA</span><span id="eta">~ 12 MIN</span></div>
+    </section>
+    <section class="right-stack">
+      <div class="map-card glass"><div class="card-label">TRASA <span>NAWIGACJA</span></div><div class="map-wrap"><svg viewBox="0 0 160 110" role="img" aria-label="Mapa trasy"><path class="map-grid" d="M0 22H160M0 55H160M0 88H160M32 0V110M80 0V110M128 0V110"/><path class="map-river" d="M0 91Q45 74 52 46T105 18Q129 6 160 9"/><path class="map-road" d="M14 92Q42 95 51 77T73 56Q87 44 82 32T112 20Q131 16 145 13"/><path id="mapProgress" class="map-traveled" d="M14 92Q42 95 51 77T73 56Q87 44 82 32T112 20Q131 16 145 13" pathLength="100"/><circle cx="14" cy="92" r="4" class="map-start"/><circle cx="145" cy="13" r="5" class="map-end"/><circle id="mapTruck" cx="14" cy="92" r="3.5" class="map-truck"/></svg></div><div class="map-legend"><span><i class="legend-you"></i> TY</span><span><i class="legend-dest"></i> CEL</span><span>↗ <b id="bearing">NE</b></span></div></div>
+      <div class="conditions glass"><div class="card-label">WARUNKI <span>TEREN</span></div><div class="condition-row"><span class="condition-icon mud-icon">◒</span><div><b id="terrain">ZAŚNIEŻONY SZUTER</b><small id="tractionText">PRZYCZEPNOŚĆ DOBRA</small></div></div><div class="traction"><i id="tractionFill"></i></div></div>
+    </section>
+    <div class="bottom-left glass status-card"><div class="status-top"><span class="status-label">STAN POJAZDU</span><span id="truckState" class="state-pill">GOTOWY DO DROGI</span></div><div class="meters"><div class="meter"><div class="meter-head"><span>⛽ PALIWO</span><b id="fuelText">84%</b></div><div class="meter-track"><i id="fuelFill" class="fuel-fill"></i></div></div><div class="meter"><div class="meter-head"><span>◈ USZKODZENIA</span><b id="damageText">0%</b></div><div class="meter-track"><i id="damageFill" class="damage-fill"></i></div></div></div></div>
+    <div class="bottom-center"><div class="gear-display"><span>BIEG</span><b id="gear">N</b></div><div class="speed-display"><b id="speed">0</b><span>km/h</span></div><div class="rpm"><i id="rpmFill"></i></div></div>
+    <div class="bottom-right glass control-card"><div class="control-title">STEROWANIE</div><div class="key-row"><kbd>W</kbd><span>GAZ</span><kbd>A</kbd><kbd>D</kbd><span>KIERUNEK</span></div><div class="key-row"><kbd>S</kbd><span>HAMULEC</span><kbd>SPACJA</kbd><span>HAMULEC RĘCZNY</span></div><div class="tip">Błoto zwalnia. Trzymaj się drogi.</div></div>
+    <div id="toast" class="toast" aria-live="polite"></div>
+    <div id="startScreen" class="start-screen"><div class="intro-card"><div class="intro-kicker"><span>SEZON 01</span><i></i> DZIKA PÓŁNOC</div><h2>Droga nie<br>wybacza <em>błędów.</em></h2><p>Przewieź elementy mostu przez zaśnieżoną tajgę. Uważaj na błoto, trzymaj ładunek na drodze i dowieź go w jednym kawałku.</p><div class="intro-stats"><div><b>8,4 <small>KM</small></b><span>TRASA</span></div><div><b>4,8 <small>T</small></b><span>ŁADUNEK</span></div><div><b>+2 450 <small>₽</small></b><span>WYPŁATA</span></div></div><button id="startBtn" class="start-btn">URUCHOM SILNIK <span>↗</span></button><div class="start-note">WASD / STRZAŁKI · SPACJA — HAMULEC RĘCZNY</div></div><div class="intro-version">PÓŁNOCNY SZLAK <span>—</span> BUILD 0.9.4</div></div>
+    <div id="pauseScreen" class="modal-screen hidden"><div class="modal-card"><span class="modal-kicker">POSTÓJ NA TRASIE</span><h2>Chwila<br><em>oddechu.</em></h2><p>Silnik pracuje na biegu jałowym. Droga poczeka.</p><button id="resumeBtn" class="start-btn">WRÓĆ ZA KÓŁKO <span>↗</span></button></div></div>
+    <div id="resultScreen" class="modal-screen hidden"><div class="modal-card result-card"><span id="resultKicker" class="modal-kicker">DOSTAWA ZREALIZOWANA</span><h2 id="resultTitle">Ładunek<br><em>dowieziony.</em></h2><p id="resultCopy">Most znów połączy oba brzegi. Dobra robota, kierowco.</p><div class="result-reward"><span>WYPŁATA</span><b id="reward">+2 450 ₽</b></div><button id="restartBtn" class="start-btn">JESZCZE JEDEN KURS <span>↗</span></button></div></div>
+    <div class="mobile-controls"><button data-control="left">◀</button><button data-control="brake">▼</button><button data-control="gas">▲</button><button data-control="right">▶</button></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
